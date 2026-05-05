@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Athira K Raj - Cybersecurity Professional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #06b6d4;
+            --accent-dark: #0891b2;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border: #334155;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, #0d1520 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(6, 182, 212, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--success) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            min-height: 100vh;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-content .gradient-text {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--success) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--success) 100%);
+            color: white;
+            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(6, 182, 212, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            padding: 1.5rem;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            border-color: var(--accent);
+            background: rgba(30, 41, 59, 0.8);
+            transform: translateY(-4px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .code-block {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .code-line {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .code-keyword {
+            color: var(--accent);
+        }
+
+        .code-string {
+            color: var(--success);
+        }
+
+        /* About Section */
+        .about {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 4rem 2rem;
+            animation: fadeInUp 0.8s ease backwards;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--success) 100%);
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.9;
+        }
+
+        .about-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .highlight-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(30, 41, 59, 0.4);
+            border-left: 3px solid var(--accent);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .highlight-item:hover {
+            background: rgba(30, 41, 59, 0.7);
+            transform: translateX(8px);
+        }
+
+        .highlight-icon {
+            font-size: 1.5rem;
+            min-width: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+        }
+
+        .highlight-text h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .highlight-text p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Skills Section */
+        .skills {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 4rem 2rem;
+            animation: fadeInUp 0.8s ease backwards;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .skill-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .skill-card:hover::before {
+            left: 100%;
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent);
+            background: rgba(30, 41, 59, 0.8);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(6, 182, 212, 0.15);
+        }
+
+        .skill-category {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-item {
+            padding: 0.7rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .skill-item::before {
+            content: '▸';
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Projects Section */
+        .projects {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 4rem 2rem;
+            animation: fadeInUp 0.8s ease backwards;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(30, 41, 59, 0.3) 100%);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-12px);
+            box-shadow: 0 20px 48px rgba(6, 182, 212, 0.2);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .tech-tag {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--accent);
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid var(--accent);
+        }
+
+        /* Experience Section */
+        .experience {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 4rem 2rem;
+            animation: fadeInUp 0.8s ease backwards;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent) 0%, var(--success) 100%);
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            margin-left: 80px;
+            padding: 1.5rem;
+            background: rgba(30, 41, 59, 0.4);
+            border-left: 3px solid var(--border);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -44px;
+            top: 24px;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px var(--accent);
+        }
+
+        .timeline-item:hover {
+            border-left-color: var(--accent);
+            background: rgba(30, 41, 59, 0.7);
+            transform: translateX(8px);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-company {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .skill-badge {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--accent);
+            padding: 0.4rem 0.9rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        /* Contact Section */
+        .contact {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 4rem 2rem;
+            animation: fadeInUp 0.8s ease backwards;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-method {
+            display: flex;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--accent);
+            min-width: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-text h3 {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--text-primary);
+        }
+
+        .contact-text p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .contact-text a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-text a:hover {
+            color: var(--success);
+        }
+
+        .contact-cta {
+            padding: 2rem;
+            background: rgba(6, 182, 212, 0.1);
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .contact-cta h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .contact-cta p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            max-width: 1200px;
+            margin: 4rem auto 0;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 3rem 1.5rem;
+                min-height: auto;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 15px;
+            }
+
+            .timeline-item {
+                margin-left: 60px;
+            }
+
+            .timeline-item::before {
+                left: -31px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <div class="logo">ATHIRA K RAJ</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Cybersecurity <span class="gradient-text">Professional</span></h1>
+            <p>Aspiring Cybersecurity Professional with hands-on experience in SOC operations and GRC practices. Skilled in threat detection, log analysis, and security monitoring, with a strong interest in incident response and risk management. Eager to contribute to real-world security challenges and grow in a dynamic cybersecurity role.</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                <a href="#projects" class="btn btn-secondary">View My Work</a>
+                <a href="ATHIRA_Resume.pdf" class="btn btn-primary" target="_blank">View Resume</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">3+</div>
+                    <div class="stat-label">Months Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Core Skills</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Certifications</div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>I am a motivated and detail-oriented IT fresher with knowledge in cybersecurity, software testing, Linux, Java, and SQL. I am currently pursuing a 3-month internship in Governance, Risk, and Compliance (GRC), where I am gaining practical exposure to security policies, risk assessment, and compliance frameworks.</p>
+                <p>I have knowledge of ethical hacking and security testing, along with hands-on experience in system monitoring and fundamental security practices. I am particularly interested in Security Operations (SOC), threat analysis, and risk management.</p>
+                <p>I am passionate about protecting systems and data, continuously learning new technologies, and building a strong career in cybersecurity and IT. I am eager to contribute my skills, grow professionally, and adapt to real-world security challenges.</p>
+            </div>
+            <div class="about-highlights">
+                <div class="highlight-item">
+                    <div class="highlight-icon">🎯</div>
+                    <div class="highlight-text">
+                        <h3>Strategic Focus</h3>
+                        <p>SIEM operations, threat detection, and proactive defense mechanisms</p>
+                    </div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">🔬</div>
+                    <div class="highlight-text">
+                        <h3>Hands-On Learning</h3>
+                        <p>CTF challenges, penetration testing labs, and continuous skill development</p>
+                    </div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">🛡️</div>
+                    <div class="highlight-text">
+                        <h3>Security Mindset</h3>
+                        <p>Understanding attacker perspectives to build more resilient defenses</p>
+                    </div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">📈</div>
+                    <div class="highlight-text">
+                        <h3>Growth Oriented</h3>
+                        <p>Committed to professional development and industry certifications</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <h2 class="section-title">Core Competencies</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-category">🛡️ Tools</div>
+                <ul class="skill-list">
+                    <li class="skill-item">Wazuh (SIEM)</li>
+                    <li class="skill-item">Burp Suite</li>
+                    <li class="skill-item">Nmap</li>
+                    <li class="skill-item">Metasploit</li>
+                    <li class="skill-item">Nikto</li>
+                    <li class="skill-item">Jmeter</li>
+                    <li class="skill-item">Selenium</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <div class="skill-category">💻 Systems & Infrastructure</div>
+                <ul class="skill-list">
+                    <li class="skill-item">Kali Linux</li>
+                    <li class="skill-item">Linux Administration</li>
+                    <li class="skill-item">Log Analysis</li>
+                    <li class="skill-item">Network Monitoring</li>
+                    <li class="skill-item">Basic Scripting</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <div class="skill-category">🎯 Core Competencies</div>
+                <ul class="skill-list">
+                    <li class="skill-item">Threat Detection</li>
+                    <li class="skill-item">Incident Response</li>
+                    <li class="skill-item">SOC Operations</li>
+                    <li class="skill-item">Vulnerability Assessment</li>
+                    <li class="skill-item">OWASP Top 10</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <div class="skill-category">🔍 Specialized Areas</div>
+                <ul class="skill-list">
+                    <li class="skill-item">Penetration Testing</li>
+                    <li class="skill-item">Ethical Hacking</li>
+                    <li class="skill-item">Web Application Security</li>
+                    <li class="skill-item">Malware Analysis</li>
+                    <li class="skill-item">CTF Challenges</li>
+                    <li class="skill-item">Software Testing</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <div class="skill-category">🌐 Languages</div>
+                <ul class="skill-list">
+                    <li class="skill-item">English (intermediate)</li>
+                    <li class="skill-item">Malayalam (Native)</li>
+                    <li class="skill-item">Tamil (Basic)</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <div class="skill-category">📚 Certifications</div>
+                <ul class="skill-list">
+                    <li class="skill-item">Certified Infrastructure & Cyber SOC Analyst</li>
+                    <li class="skill-item">Software Testing Specialist</li>
+                    <li class="skill-item">EC Council CSA Certificate</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-title">Wazuh - Open Source security platform</div>
+                </div>
+                <div class="project-content">
+                    <p class="project-desc">Implemented Wazuh-based SIEM solution to monitor network traffic, correlate security events, and detect anomalies in real-time. Developed custom rules for threat identification and incident alerting.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Wazuh</span>
+                        <span class="tech-tag">Log Analysis</span>
+                        <span class="tech-tag">Threat Detection</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-title">Web Application Penetration Testing</div>
+                </div>
+                <div class="project-content">
+                    <p class="project-desc">Conducted comprehensive security assessments on web applications using Burp Suite and Nikto. Identified vulnerabilities including SQL injection, XSS, and authentication flaws. Delivered detailed reports with remediation recommendations.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Burp Suite</span>
+                        <span class="tech-tag">Nikto</span>
+                        <span class="tech-tag">OWASP</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-title">Network Reconnaissance & Vulnerability Mapping</div>
+                </div>
+                <div class="project-content">
+                    <p class="project-desc">Performed systematic network scanning using Nmap to identify active hosts, open ports, and running services. Created network topology maps and conducted vulnerability assessment using Metasploit framework.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Nmap</span>
+                        <span class="tech-tag">Metasploit</span>
+                        <span class="tech-tag">Network Security</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-title">CTF & Lab Challenges</div>
+                </div>
+                <div class="project-content">
+                    <p class="project-desc">Actively participate in Capture The Flag competitions and hands-on security labs. Solved challenges involving cryptography, binary exploitation, network security, and web application hacking to deepen practical knowledge.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Cryptography</span>
+                        <span class="tech-tag">Exploitation</span>
+                        <span class="tech-tag">Kali Linux</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <h2 class="section-title">Professional Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">January 2026 - Present</div>
+                <div class="timeline-title">Cybersecurity Intern</div>
+                <div class="timeline-company">Mirox Cyber Security & Technology Pvt Ltd</div>
+                <div class="timeline-desc">Working as a Cybersecurity Intern in the GRC domain, contributing to risk assessment, compliance activities, and security documentation. Responsible for preparing reports, creating presentations, and supporting audit-related tasks while gaining practical exposure to security frameworks and policies.</div>
+                <div class="timeline-skills">
+                    <span class="skill-badge">GRC</span>
+                    <span class="skill-badge">Risk Assessment</span>
+                    <span class="skill-badge">Security Policies Documentation</span>
+                    <span class="skill-badge">Reporting</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2025</div>
+                <div class="timeline-title">Certified Infrastructure and Cyber SOC Analyst</div>
+                <div class="timeline-company">Redteam Hacker Academy Kochiu</div>
+                <div class="timeline-desc">Completed comprehensive cybersecurity training covering SOC operations, threat detection methodologies, incident response procedures, and infrastructure security. Developed practical skills through lab-based learning and real-world scenarios.</div>
+                <div class="timeline-skills">
+                    <span class="skill-badge">SOC Operations</span>
+                    <span class="skill-badge">Web Application Testing</span>
+                    <span class="skill-badge">Threat Intelligence</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2023 - 2024</div>
+                <div class="timeline-title">Software Testing Training</div>
+                <div class="timeline-company">Luminar Technolab, Kakkanad</div>
+                <div class="timeline-desc">Completed software testing certification with focus on quality assurance methodologies. While primarily QA-focused, this training provided valuable insights into application security vulnerabilities and testing frameworks.</div>
+                <div class="timeline-skills">
+                    <span class="skill-badge">QA Testing</span>
+                    <span class="skill-badge">Test Automation</span>
+                    <span class="skill-badge">Bug Analysis</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2020 - 2023</div>
+                <div class="timeline-title">Bachelor of Computer Applications</div>
+                <div class="timeline-company">St. Anthony's College, Cherpunkal</div>
+                <div class="timeline-desc">Completed BCA degree with focus on computer fundamentals and IT concepts. Foundation in programming, databases, and network basics. Developed problem-solving skills and technical mindset essential for cybersecurity career.</div>
+                <div class="timeline-skills">
+                    <span class="skill-badge">Programming</span>
+                    <span class="skill-badge">Databases</span>
+                    <span class="skill-badge">Networking Basics</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Let's Connect</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <div class="contact-method">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-text">
+                        <h3>Email</h3>
+                        <p><a href="mailto:athirakraj2001@gmail.com">athirakraj2001@gmail.com</a></p>
+                    </div>
+                </div>
+                 <div class="contact-method">
+                <div class="contact-icon">📱</div>
+                <div class="contact-text">
+                    <h3>Phone</h3>
+                    <p><a href="tel:+919447253066">+91 9447253066</a></p>
+                </div>
+            </div>
+                <div class="contact-method">
+                    <div class="contact-icon">💼</div>
+                    <div class="contact-text">
+                        <h3>LinkedIn</h3>
+                        <p><a href="https://linkedin.com/in/athirakraj" target="_blank">linkedin.com/in/athirakraj</a></p>
+                    </div>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-icon">🔐</div>
+                    <div class="contact-text">
+                        <h3>GitHub</h3>
+                        <p><a href="https://github.com/AthirakRaj" target="_blank">github.com/AthirakRaj</a></p>
+                    </div>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-text">
+                        <h3>Location</h3>
+                        <p>Kottayam, Kerala, India</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-cta">
+                <h3>Ready to Collaborate?</h3>
+                <p>I'm actively looking for opportunities to contribute my cybersecurity expertise to real-world security challenges. Whether you're working on threat detection, incident response, or security infrastructure, let's connect and explore how I can add value to your team.</p>
+                 <p style="margin-top: 1rem; font-weight: 600; color: #10b981;">
+        ✔ Open to internships and entry-level SOC / Cybersecurity roles
+    </p>
+                <a href="mailto:athirakraj2001@gmail.com" class="btn btn-primary" style="display: inline-block; margin-top: 1rem;">Send Me an Email</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Athira K Raj. All rights reserved. | Built with expertise and attention to detail.</p>
+    </footer>
+</body>
+</html>
